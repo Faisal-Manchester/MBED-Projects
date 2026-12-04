@@ -307,9 +307,24 @@ int main()
                     lcd.cls();
                     lcd.locate(0, 0);
                     lcd.printf("Choose shape  UP/DOWN");
-                    lcd.circle(20, 13, 5, 1);
-                    lcd.rect(59, 8, 69, 18, 1);
-                    lcd.rect(100, 10, 119, 16, 1);
+                    // Build each menu icon from several LCD drawing primitives.
+                    // Circle icon: outline with four short rays.
+                    lcd.circle(20, 13, 4, 1);
+                    lcd.line(20, 7, 20, 5, 1);
+                    lcd.line(20, 19, 20, 21, 1);
+                    lcd.line(14, 13, 12, 13, 1);
+                    lcd.line(26, 13, 28, 13, 1);
+
+                    // Square icon: outer frame, inner window and crossbars.
+                    lcd.rect(58, 7, 70, 19, 1);
+                    lcd.rect(61, 10, 67, 16, 1);
+                    lcd.line(64, 10, 64, 16, 1);
+                    lcd.line(61, 13, 67, 13, 1);
+
+                    // Rectangle icon: frame split into three panels.
+                    lcd.rect(98, 9, 120, 17, 1);
+                    lcd.line(105, 9, 105, 17, 1);
+                    lcd.line(113, 9, 113, 17, 1);
                     lcd.locate(8, 22); lcd.printf("Circle");
                     lcd.locate(52, 22); lcd.printf("Square");
                     lcd.locate(94, 22); lcd.printf("Rectangle");
